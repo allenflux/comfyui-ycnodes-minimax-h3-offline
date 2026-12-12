@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-ycnodes-minimax-h3-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-YCNodes-MiniMax-H3 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-ycnodes-minimax-h3-offline"
+Upstream = "https://github.com/yichengup/ComfyUI-YCNodes-MiniMax-H3.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-YCNodes-MiniMax-H3 (Offline)"
+Icon = ""
