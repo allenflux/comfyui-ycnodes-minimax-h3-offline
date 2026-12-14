@@ -1,4 +1,4 @@
-# ComfyUI-YCNodes-MiniMax-H3 · 接线图册
+# YCNodes MiniMax H3 · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -18,17 +18,7 @@
 
 工作流标识 `H3TiledSampler`　·　菜单 `YCNodes-MiniMax-H3/Sampling`
 
-```mermaid
-flowchart LR
-    N["H3 Tiled Sampler"]
-    A["noise · NOISE<br/>guider · GUIDER<br/>sampler · SAMPLER<br/>sigmas · SIGMAS<br/>另有 1 项"] -->|必填| N
-    B["bypass_tiling · BOOLEAN<br/>tile_mode · COMBO<br/>h_tiles · INT<br/>v_tiles · INT<br/>另有 6 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised_output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Tiled Sampler · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -56,15 +46,7 @@ flowchart LR
 
 工作流标识 `H3DistanceAttentionPatcher`　·　菜单 `YCNodes-MiniMax-H3/attention`
 
-```mermaid
-flowchart LR
-    N["H3 Distance Attention Patcher"]
-    A["model · MODEL<br/>receptive_field_scale · FLOAT<br/>temporal_weight · FLOAT<br/>start_at_sigma · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Distance Attention Patcher · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,15 +66,7 @@ flowchart LR
 
 工作流标识 `H3CondNoiseAug`　·　菜单 `YCNodes-MiniMax-H3/conditioning`
 
-```mermaid
-flowchart LR
-    N["H3 Cond Noise Aug (参考加噪)"]
-    A["conditioning · CONDITIONING<br/>visual_aug · FLOAT<br/>audio_aug · FLOAT"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Cond Noise Aug (参考加噪) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,15 +81,7 @@ flowchart LR
 
 工作流标识 `H3PromptRelay`　·　菜单 `YCNodes-MiniMax-H3/conditioning`
 
-```mermaid
-flowchart LR
-    N["H3 Prompt Relay"]
-    A["model · MODEL<br/>conditioning · CONDITIONING<br/>clip · CLIP<br/>latent · LATENT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Prompt Relay · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -137,17 +103,7 @@ flowchart LR
 
 工作流标识 `MiniMaxH3ImageToVideoTail`　·　菜单 `YCNodes-MiniMax-H3/conditioning`
 
-```mermaid
-flowchart LR
-    N["MiniMax H3 Image to Video (Tail)"]
-    A["clip · CLIP<br/>vae · VAE<br/>prompt · STRING<br/>width · INT<br/>另有 3 项"] -->|必填| N
-    B["first_frame · IMAGE<br/>last_frame · IMAGE<br/>video_latent · LATENT"] -->|可选| N
-    N -->|输出| Z["positive · CONDITIONING<br/>LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniMax H3 Image to Video (Tail) · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -170,15 +126,7 @@ flowchart LR
 
 工作流标识 `H3DynamicCFGScheduler`　·　菜单 `YCNodes-MiniMax-H3/scheduler`
 
-```mermaid
-flowchart LR
-    N["H3 Dynamic CFG Scheduler"]
-    A["model · MODEL<br/>cfg_low · FLOAT<br/>cfg_high · FLOAT<br/>start_at_sigma · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Dynamic CFG Scheduler · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +143,7 @@ flowchart LR
 
 工作流标识 `H3SigmaRefiner`　·　菜单 `YCNodes-MiniMax-H3/scheduler`
 
-```mermaid
-flowchart LR
-    N["H3 Sigma Refiner"]
-    A["sigmas · SIGMAS<br/>extra_steps · INT<br/>start_at_sigma · FLOAT<br/>end_at_sigma · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![H3 Sigma Refiner · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
