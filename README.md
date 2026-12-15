@@ -1,50 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="YCNodes MiniMax H3 · 用分段提示词控制视频镜头变化"></h1>
+# YCNodes MiniMax H3
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/116-sigma-refinement.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-为 MiniMax H3 视频生成提供分段提示词、动态 CFG、条件噪声和采样调度工具。可用提示词接力安排镜头变化，再结合分块采样处理较大画面。
+## 简介
 
-## 使用示例
+为 MiniMax H3 视频生成提供分段提示词、动态 CFG、条件噪声和采样调度工具。
 
-![编写全局与分段提示词 → 分配各段长度 → 应用提示词接力 → 采样检查镜头变化](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 全局提示词和分段提示词可同时生效
+- 通过 `segment_lengths` 为每段描述分配时长
+- 支持动态 CFG 引导和分块采样
+
+<a name="catalog"></a>
+
+[查看全部 7 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>用分段提示词切换镜头</summary>
+
+把跨镜头共享的人物和场景写入全局提示词，再为每段安排动作和持续帧数。接入提示词接力节点后，预览镜头切换时的构图与动作变化。
+
+相关节点　[H3 Prompt Relay](docs-cn/ports-01.md#node-4)
+
+![用分段提示词切换镜头](docs-cn/art/workflow.svg)
+
+![H3 Prompt Relay 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>细化低噪声区间</summary>
+
+在 `1, 0.5, 0` 序列的后半段用线性插值增加一个采样步。
+
+示例节点　[H3 Sigma Refiner](docs-cn/ports-01.md#node-7)
+
+![细化低噪声区间](docs-cn/art/node-007.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[细化低噪声区间 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/116-sigma-refinement.json)
+
+预览文本应包含 `0.250`。
+
+[用分块二次采样细化参考图视频 · JSON](example/MiniMax_H3_refer%20tiled%20second%20sampling.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**7** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-ycnodes-minimax-h3-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **H3 Tiled Sampler**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `H3 Prompt Relay`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [H3 Tiled Sampler](docs-cn/ports-01.md#node-1) | `H3TiledSampler` | 5 / 10 | `LATENT` |
-| [H3 Distance Attention Patcher](docs-cn/ports-01.md#node-2) | `H3DistanceAttentionPatcher` | 8 / 0 | `MODEL` |
-| [H3 Cond Noise Aug (参考加噪)](docs-cn/ports-01.md#node-3) | `H3CondNoiseAug` | 3 / 0 | `CONDITIONING` |
-| [H3 Prompt Relay](docs-cn/ports-01.md#node-4) | `H3PromptRelay` | 9 / 0 | `MODEL` · `CONDITIONING` |
-| [MiniMax H3 Image to Video (Tail)](docs-cn/ports-01.md#node-5) | `MiniMaxH3ImageToVideoTail` | 7 / 3 | `CONDITIONING` · `LATENT` |
-| [H3 Dynamic CFG Scheduler](docs-cn/ports-01.md#node-6) | `H3DynamicCFGScheduler` | 5 / 0 | `MODEL` |
-| [H3 Sigma Refiner](docs-cn/ports-01.md#node-7) | `H3SigmaRefiner` | 5 / 0 | `SIGMAS` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
